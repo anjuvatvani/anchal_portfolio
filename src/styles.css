@@ -64,3 +64,64 @@ body{font-size:16px}
  .contactGrid h2{font-size:42px}.contactGrid>div>p{font-size:14px}
  .contactLinks>a>div,.contactLoc>div{font-size:12px}.footer>p{font-size:11px}.footer>small{font-size:9px}
 }
+
+/* ===== Mobile navigation fix: use an opaque full-screen menu overlay ===== */
+@media (max-width:680px){
+  .header{position:relative;z-index:50;background:#090d16;}
+  .menu{position:relative;z-index:52;flex:0 0 40px;}
+  .nav,
+  .nav.open{
+    position:fixed;
+    top:70px;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:51;
+    width:100%;
+    height:calc(100dvh - 70px);
+    min-height:calc(100vh - 70px);
+    margin:0;
+    padding:24px 24px 34px;
+    display:none;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:0;
+    overflow-y:auto;
+    background:rgba(7,12,21,.985);
+    border-top:1px solid var(--line);
+    border-bottom:0;
+    backdrop-filter:blur(20px);
+    overscroll-behavior:contain;
+  }
+  .nav.open{display:flex;}
+  .nav>a{
+    display:flex;
+    align-items:center;
+    min-height:62px;
+    padding:16px 4px;
+    border-bottom:1px solid var(--line);
+    color:#e8edf6;
+    font-size:18px;
+    line-height:1.4;
+  }
+  .nav>a:hover{color:var(--teal);}
+  .nav .navcta{
+    justify-content:center;
+    min-height:52px;
+    margin-top:22px;
+    padding:14px 18px;
+    border:1px solid #65e4cc60;
+    border-radius:9px;
+    color:var(--teal);
+    font-size:16px;
+  }
+  .hero{position:relative;z-index:1;}
+  .actions{flex-wrap:wrap;}
+  .actions .btn{min-height:46px;}
+}
+@media (max-width:380px){
+  .nav{padding-left:20px;padding-right:20px;}
+  .nav>a{font-size:17px;min-height:58px;}
+  .actions .btn{font-size:11px;padding:12px 10px;}
+}
